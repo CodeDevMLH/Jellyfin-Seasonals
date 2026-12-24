@@ -81,18 +81,20 @@ jobs:
           # Inject version from manifest into the build
           dotnet build Jellyfin.Plugin.Seasonals/Jellyfin.Plugin.Seasonals.csproj --configuration Release --output bin/Publish /p:Version=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }}
           
+          ZIP_NAME="Jellyfin.Plugin.Seasonals_v${{ env.VERSION }}.zip"
           cd bin/Publish
-          zip -r Jellyfin.Plugin.Seasonals.zip *
+          zip -r "$ZIP_NAME" *
           cd ../..
           
           # Calculate hash
-          HASH=$(md5sum bin/Publish/Jellyfin.Plugin.Seasonals.zip | awk '{ print $1 }')
+          HASH=$(md5sum "bin/Publish/$ZIP_NAME" | awk '{ print $1 }')
           TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
           
           # Export variables for next steps
           echo "ZIP_HASH=$HASH" >> $GITHUB_ENV
           echo "BUILD_TIME=$TIME" >> $GITHUB_ENV
-          echo "ZIP_PATH=bin/Publish/Jellyfin.Plugin.Seasonals.zip" >> $GITHUB_ENV
+          echo "ZIP_NAME=$ZIP_NAME" >> $GITHUB_ENV
+          echo "ZIP_PATH=bin/Publish/$ZIP_NAME" >> $GITHUB_ENV
 
       - name: Update manifest.json
         if: steps.check_release.outputs.release_exists == 'false'
@@ -101,7 +103,7 @@ jobs:
             REPO_OWNER="${{ github.repository_owner }}"
             REPO_NAME="${{ github.event.repository.name }}"
             VERSION="${{ env.VERSION }}"
-            DOWNLOAD_URL="https://github.com/$REPO_OWNER/$REPO_NAME/releases/download/v$VERSION/Jellyfin.Plugin.Seasonals.zip"
+            DOWNLOAD_URL="https://github.com/$REPO_OWNER/$REPO_NAME/releases/download/v$VERSION/${{ env.ZIP_NAME }}"
             
             echo "Updating manifest.json with:"
             echo "Hash: ${{ env.ZIP_HASH }}"
@@ -119,8 +121,41 @@ jobs:
         if: steps.check_release.outputs.release_exists == 'false'
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          commit_message: "Update manifest.json for release v${{ env.VERSION }} [skip ci]"
+          commit_message: "CI: Update manifest.json for release v${{ env.VERSION }} [skip ci]"
           file_pattern: manifest.json
+
+      - name: Fetch PR Details for Release Notes
+        if: steps.check_release.outputs.release_exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 1. Try finding PR associated with current commit
+          PR_JSON=$(gh api repos/${{ github.repository }}/commits/${{ github.sha }}/pulls --jq '.[0] // empty')
+          
+          # 2. Fallback to latest merged PR into main if empty
+          if [ -z "$PR_JSON" ]; then
+            PR_JSON=$(gh pr list --repo ${{ github.repository }} --state merged --base main --limit 1 --json title,body --jq '.[0] // empty')
+          fi
+          
+          PR_TITLE=$(echo "$PR_JSON" | jq -r '.title // empty')
+          PR_BODY=$(echo "$PR_JSON" | jq -r '.body // empty')
+          
+          # 3. Construct formatted release notes: PR title at top, then Changelog header, then PR body
+          if [ -n "$PR_TITLE" ] && [ -n "$PR_BODY" ]; then
+            # Strip redundant top "## Release v..." line from body if present
+            CLEAN_BODY=$(printf '%s\n' "$PR_BODY" | sed -E '1{/^##[[:space:]]+Release/d}')
+            RELEASE_NOTES=$(printf "# %s\n\n## 📋 Changelog\n\n%s" "$PR_TITLE" "$CLEAN_BODY")
+          elif [ -n "$PR_BODY" ]; then
+            RELEASE_NOTES=$(printf "# Release v%s\n\n## 📋 Changelog\n\n%s" "${{ env.VERSION }}" "$PR_BODY")
+          else
+            echo "No PR found, falling back to manifest changelog."
+            RELEASE_NOTES=$(printf "# Release v%s\n\n## 📋 Changelog\n\n%s" "${{ env.VERSION }}" "${{ env.CHANGELOG }}")
+          fi
+          
+          DELIMITER="EOF_RELEASE_$(date +%s)"
+          echo "RELEASE_BODY<<${DELIMITER}" >> $GITHUB_ENV
+          echo "$RELEASE_NOTES" >> $GITHUB_ENV
+          echo "${DELIMITER}" >> $GITHUB_ENV
 
       - name: Create Release
         if: steps.check_release.outputs.release_exists == 'false'
@@ -128,7 +163,7 @@ jobs:
         with:
           tag_name: "v${{ env.VERSION }}"
           name: "v${{ env.VERSION }}"
-          # body: ${{ env.CHANGELOG }}
+          body: ${{ env.RELEASE_BODY }}
           files: ${{ env.ZIP_PATH }}
           draft: false
           prerelease: false
@@ -156,7 +191,7 @@ jobs:
             VERSION="${{ env.VERSION }}"
             HASH="${{ env.ZIP_HASH }}"
             TIME="${{ env.BUILD_TIME }}"
-            DOWNLOAD_URL="https://github.com/$REPO_OWNER/$REPO_NAME/releases/download/v$VERSION/Jellyfin.Plugin.Seasonals.zip"
+            DOWNLOAD_URL="https://github.com/$REPO_OWNER/$REPO_NAME/releases/download/v$VERSION/${{ env.ZIP_NAME }}"
             
             # 2. Get info from env
             PLUGIN_GUID="${{ env.PLUGIN_GUID }}"
@@ -183,7 +218,7 @@ jobs:
           # Check if there are changes
           if [[ -n $(git status -s) ]]; then
             git add manifest.json
-            git commit -m "Auto-Update Seasonals to v${{ env.VERSION }}"
+            git commit -m "CI: Auto-Update Seasonals to v${{ env.VERSION }}"
             git push
           else
             echo "No changes to central manifest."
