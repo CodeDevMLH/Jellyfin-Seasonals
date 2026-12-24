@@ -8,7 +8,11 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
             background-color: #101010;
@@ -28,7 +32,10 @@
             z-index: 100;
         }
 
-        .skinHeader-content { font-size: 1.1em; font-weight: 500; }
+        .skinHeader-content {
+            font-size: 1.1em;
+            font-weight: 500;
+        }
 
         .headerRight {
             margin-left: auto;
@@ -46,7 +53,9 @@
             transition: background 0.2s;
         }
 
-        .paper-icon-button-light:hover { background: rgba(255,255,255,0.1); }
+        .paper-icon-button-light:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
 
         .material-icons {
             font-family: 'Material Icons';
@@ -99,8 +108,13 @@
             border-color: #00a4dc;
         }
 
-        .control-panel select { min-width: 160px; }
-        .control-panel input[type="text"] { width: 160px; }
+        .control-panel select {
+            min-width: 160px;
+        }
+
+        .control-panel input[type="text"] {
+            width: 160px;
+        }
 
         .control-panel button {
             background: #00a4dc;
@@ -115,14 +129,18 @@
             font-family: inherit;
         }
 
-        .control-panel button:hover { background: #008bbd; }
+        .control-panel button:hover {
+            background: #008bbd;
+        }
 
         .control-panel button.btn-secondary {
             background: #333;
             color: #ccc;
         }
 
-        .control-panel button.btn-secondary:hover { background: #444; }
+        .control-panel button.btn-secondary:hover {
+            background: #444;
+        }
 
         .custom-fields {
             display: none;
@@ -130,7 +148,9 @@
             gap: 0.75em;
         }
 
-        .custom-fields.visible { display: flex; }
+        .custom-fields.visible {
+            display: flex;
+        }
 
         /* ── Mock Content ── */
         .mock-content {
@@ -165,7 +185,7 @@
             left: 0;
             right: 0;
             height: 40%;
-            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
         }
 
         .info-bar {
@@ -260,6 +280,7 @@
             <option value="rain">Rain</option>
             <option value="resurrection">Resurrection</option>
             <option value="santa">Santa</option>
+            <option value="santasnowflakes">Santa & Snowflakes</option>
             <option value="snowfall">Snowfall</option>
             <option value="snowflakes">Snowflakes</option>
             <option value="snowstorm">Snowstorm</option>
@@ -342,42 +363,43 @@
 
         // ── Built-in theme map (local file paths for testing) ──
         const themes = {
-            autumn:       { css: 'autumn.css',        js: 'autumn.js',       container: 'autumn-container' },
-            birthday:     { css: 'birthday.css',      js: 'birthday.js',     container: 'birthday-container' },
-            carnival:     { css: 'carnival.css',      js: 'carnival.js',     container: 'carnival-container' },
-            cherryblossom:{ css: 'cherryblossom.css', js: 'cherryblossom.js',container: 'cherryblossom-container' },
-            christmas:    { css: 'christmas.css',     js: 'christmas.js',    container: 'christmas-container' },
-            earthday:     { css: 'earthday.css',      js: 'earthday.js',     container: 'earthday-container' },
-            easter:       { css: 'easter.css',        js: 'easter.js',       container: 'easter-container' },
-            eid:          { css: 'eid.css',           js: 'eid.js',          container: 'eid-container' },
-            eurovision:   { css: 'eurovision.css',    js: 'eurovision.js',   container: 'eurovision-container' },
-            filmnoir:     { css: 'filmnoir.css',      js: 'filmnoir.js',     container: 'filmnoir-container' },
-            fireworks:    { css: 'fireworks.css',     js: 'fireworks.js',    container: 'fireworks' },
-            frost:        { css: 'frost.css',         js: 'frost.js',        container: 'frost-container' },
-            friday13:     { css: 'friday13.css',      js: 'friday13.js',     container: 'friday13-container' },
-            halloween:    { css: 'halloween.css',     js: 'halloween.js',    container: 'halloween-container' },
-            hearts:       { css: 'hearts.css',        js: 'hearts.js',       container: 'hearts-container' },
-            marioday:     { css: 'marioday.css',      js: 'marioday.js',     container: 'marioday-container' },
-            matrix:       { css: 'matrix.css',        js: 'matrix.js',       container: 'matrix-container' },
-            nightsky:     { css: 'nightsky.css',      js: 'nightsky.js',     container: 'nightsky-container' },
-            oktoberfest:  { css: 'oktoberfest.css',   js: 'oktoberfest.js',  container: 'oktoberfest-container' },
-            olympia:      { css: 'olympia.css',       js: 'olympia.js',      container: 'olympia-container' },
-            oscar:        { css: 'oscar.css',         js: 'oscar.js',        container: 'oscar-container' },
-            pride:        { css: 'pride.css',         js: 'pride.js',        container: 'pride-container' },
-            rain:         { css: 'rain.css',          js: 'rain.js',         container: 'rain-container' },
-            resurrection: { css: 'resurrection.css',  js: 'resurrection.js', container: 'resurrection-container' },
-            santa:        { css: 'santa.css',         js: 'santa.js',        container: 'santa-container' },
-            snowfall:     { css: 'snowfall.css',      js: 'snowfall.js',     container: 'snowfall-container' },
-            snowflakes:   { css: 'snowflakes.css',    js: 'snowflakes.js',   container: 'snowflakes' },
-            snowstorm:    { css: 'snowstorm.css',     js: 'snowstorm.js',    container: 'snowstorm-container' },
-            space:        { css: 'space.css',         js: 'space.js',        container: 'space-container' },
-            spooky:       { css: 'spooky.css',        js: 'spooky.js',       container: 'spooky-container' },
-            sports:       { css: 'sports.css',        js: 'sports.js',       container: 'sports-container' },
-            spring:       { css: 'spring.css',        js: 'spring.js',       container: 'spring-container' },
-            starwars:     { css: 'starwars.css',      js: 'starwars.js',     container: 'starwars-container' },
-            storm:        { css: 'storm.css',         js: 'storm.js',        container: 'storm-container' },
-            summer:       { css: 'summer.css',        js: 'summer.js',       container: 'summer-container' },
-            underwater:   { css: 'underwater.css',    js: 'underwater.js',   container: 'underwater-container' }
+            autumn: { css: 'autumn.css', js: 'autumn.js', container: 'autumn-container' },
+            birthday: { css: 'birthday.css', js: 'birthday.js', container: 'birthday-container' },
+            carnival: { css: 'carnival.css', js: 'carnival.js', container: 'carnival-container' },
+            cherryblossom: { css: 'cherryblossom.css', js: 'cherryblossom.js', container: 'cherryblossom-container' },
+            christmas: { css: 'christmas.css', js: 'christmas.js', container: 'christmas-container' },
+            earthday: { css: 'earthday.css', js: 'earthday.js', container: 'earthday-container' },
+            easter: { css: 'easter.css', js: 'easter.js', container: 'easter-container' },
+            eid: { css: 'eid.css', js: 'eid.js', container: 'eid-container' },
+            eurovision: { css: 'eurovision.css', js: 'eurovision.js', container: 'eurovision-container' },
+            filmnoir: { css: 'filmnoir.css', js: 'filmnoir.js', container: 'filmnoir-container' },
+            fireworks: { css: 'fireworks.css', js: 'fireworks.js', container: 'fireworks' },
+            frost: { css: 'frost.css', js: 'frost.js', container: 'frost-container' },
+            friday13: { css: 'friday13.css', js: 'friday13.js', container: 'friday13-container' },
+            halloween: { css: 'halloween.css', js: 'halloween.js', container: 'halloween-container' },
+            hearts: { css: 'hearts.css', js: 'hearts.js', container: 'hearts-container' },
+            marioday: { css: 'marioday.css', js: 'marioday.js', container: 'marioday-container' },
+            matrix: { css: 'matrix.css', js: 'matrix.js', container: 'matrix-container' },
+            nightsky: { css: 'nightsky.css', js: 'nightsky.js', container: 'nightsky-container' },
+            oktoberfest: { css: 'oktoberfest.css', js: 'oktoberfest.js', container: 'oktoberfest-container' },
+            olympia: { css: 'olympia.css', js: 'olympia.js', container: 'olympia-container' },
+            oscar: { css: 'oscar.css', js: 'oscar.js', container: 'oscar-container' },
+            pride: { css: 'pride.css', js: 'pride.js', container: 'pride-container' },
+            rain: { css: 'rain.css', js: 'rain.js', container: 'rain-container' },
+            resurrection: { css: 'resurrection.css', js: 'resurrection.js', container: 'resurrection-container' },
+            santa: { css: 'santa.css', js: 'santa.js', container: 'santa-container' },
+            santasnowflakes: { css: 'santasnowflakes.css', js: 'santasnowflakes.js', container: 'santasnowflakes-container' },
+            snowfall: { css: 'snowfall.css', js: 'snowfall.js', container: 'snowfall-container' },
+            snowflakes: { css: 'snowflakes.css', js: 'snowflakes.js', container: 'snowflakes' },
+            snowstorm: { css: 'snowstorm.css', js: 'snowstorm.js', container: 'snowstorm-container' },
+            space: { css: 'space.css', js: 'space.js', container: 'space-container' },
+            spooky: { css: 'spooky.css', js: 'spooky.js', container: 'spooky-container' },
+            sports: { css: 'sports.css', js: 'sports.js', container: 'sports-container' },
+            spring: { css: 'spring.css', js: 'spring.js', container: 'spring-container' },
+            starwars: { css: 'starwars.css', js: 'starwars.js', container: 'starwars-container' },
+            storm: { css: 'storm.css', js: 'storm.js', container: 'storm-container' },
+            summer: { css: 'summer.css', js: 'summer.js', container: 'summer-container' },
+            underwater: { css: 'underwater.css', js: 'underwater.js', container: 'underwater-container' }
         };
 
         const select = document.getElementById('theme-select');
@@ -402,7 +424,7 @@
             const knownContainers = [
                 '.snowfall-container', '.snowflakes', '.snowstorm-container',
                 '.fireworks', '.halloween-container', '.spooky-container', '.hearts-container',
-                '.christmas-container', '.santa-container', '.autumn-container',
+                '.christmas-container', '.santa-container', '.santasnowflakes-container', '.autumn-container',
                 '.easter-container', '.resurrection-container', '.spring-container',
                 '.summer-container', '.carnival-container', '.cherryblossom-container',
                 '.earthday-container', '.eurovision-container', '.matrix-container',
@@ -440,13 +462,13 @@
         const origCAF = window.cancelAnimationFrame;
         let trackingEnabled = false;
 
-        window.requestAnimationFrame = function(cb) {
+        window.requestAnimationFrame = function (cb) {
             const id = origRAF.call(window, cb);
             if (trackingEnabled) activeAnimationFrames.push(id);
             return id;
         };
 
-        window.cancelAnimationFrame = function(id) {
+        window.cancelAnimationFrame = function (id) {
             origCAF.call(window, id);
             activeAnimationFrames = activeAnimationFrames.filter(f => f !== id);
         };
@@ -465,12 +487,12 @@
         let activeIntervals = [];
         const origSetInterval = window.setInterval;
         const origClearInterval = window.clearInterval;
-        window.setInterval = function(...args) {
+        window.setInterval = function (...args) {
             const id = origSetInterval.apply(window, args);
             if (trackingEnabled) activeIntervals.push(id);
             return id;
         };
-        window.clearInterval = function(id) {
+        window.clearInterval = function (id) {
             origClearInterval.call(window, id);
             activeIntervals = activeIntervals.filter(i => i !== id);
         };
