@@ -283,6 +283,130 @@ select.seasonal-select option {
   color: #ffffff !important;
 }
 
+/* Custom DOM Dropdown (avoids native <select> popup freezes in Qt6/QtWebEngine) */
+.seasonal-custom-select {
+  position: relative;
+  width: 100%;
+  margin-top: 0.2em;
+}
+
+.seasonal-custom-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.6em 0.8em;
+  border-radius: 6px;
+  outline: none;
+  transition: all 0.2s ease;
+  font-size: 0.88rem;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.seasonal-custom-select-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.seasonal-custom-select-trigger:focus,
+.seasonal-custom-select.open .seasonal-custom-select-trigger {
+  border-color: #00a4dc;
+  box-shadow: 0 0 0 3px rgba(0, 164, 220, 0.2);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.seasonal-custom-select-value {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seasonal-custom-select-arrow {
+  width: 18px;
+  height: 18px;
+  fill: rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.seasonal-custom-select.open .seasonal-custom-select-arrow {
+  transform: rotate(180deg);
+  fill: #00a4dc;
+}
+
+.seasonal-custom-select-menu {
+  display: none;
+  position: absolute;
+  z-index: 20010;
+  background: rgba(28, 28, 28, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  overflow-y: auto;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.seasonal-custom-select-menu.open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.seasonal-custom-select-option {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #e5e5e5;
+  padding: 0.55em 0.75em;
+  border-radius: 5px;
+  font-size: 0.86rem;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.seasonal-custom-select-option:hover,
+.seasonal-custom-select-option:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.seasonal-custom-select-option.selected {
+  background-color: rgba(0, 164, 220, 0.25);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.seasonal-custom-select-option.selected:hover,
+.seasonal-custom-select-option.selected:focus {
+  background-color: #00a4dc;
+}
+
+.seasonal-custom-select-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.seasonal-custom-select-menu::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.seasonal-custom-select-menu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
 /* Input Container and Elements */
 .seasonal-input-container {
   display: flex;
@@ -644,6 +768,10 @@ body:has(.videoPlayerContainer-onTop) .seasonal-settings-button {
 .seasonal-tv-mode .seasonal-switch:focus,
 .layout-tv .seasonal-select:focus,
 .seasonal-tv-mode .seasonal-select:focus,
+.layout-tv .seasonal-custom-select-trigger:focus,
+.seasonal-tv-mode .seasonal-custom-select-trigger:focus,
+.layout-tv .seasonal-custom-select-option:focus,
+.seasonal-tv-mode .seasonal-custom-select-option:focus,
 .layout-tv .seasonal-input:focus,
 .seasonal-tv-mode .seasonal-input:focus,
 .layout-tv .seasonal-btn:focus,
@@ -685,6 +813,7 @@ body.seasonals-stopping .pride-container,
 body.seasonals-stopping .rain-container,
 body.seasonals-stopping .resurrection-container,
 body.seasonals-stopping .santa-container,
+body.seasonals-stopping .santasnowflakes-container,
 body.seasonals-stopping .snowfall-container,
 body.seasonals-stopping .snowflakes,
 body.seasonals-stopping .snowstorm-container,
@@ -730,6 +859,7 @@ body.seasonals-stopped .pride-container,
 body.seasonals-stopped .rain-container,
 body.seasonals-stopped .resurrection-container,
 body.seasonals-stopped .santa-container,
+body.seasonals-stopped .santasnowflakes-container,
 body.seasonals-stopped .snowfall-container,
 body.seasonals-stopped .snowflakes,
 body.seasonals-stopped .snowstorm-container,
